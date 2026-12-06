@@ -3,6 +3,8 @@ import { Briefcase, HardHat, Palette, Stamp, Shirt, Printer, PenTool } from 'luc
 import { PageShell, PageHero, HeroPanel, Section, ItemGrid, CtaBand, CtaButton, fadeUp, whatsappEnquiry } from '../components/page/PageKit';
 import { PageSection } from '../lib/useSectionRouting';
 import { slideIn } from '../lib/motion';
+import LatestProducts from '../components/LatestProducts';
+import { categoriesInGroup } from '../data/productCategories';
 
 const BASE_PATH = '/corporate-industrial-uniforms';
 
@@ -61,6 +63,8 @@ export default function CorporateIndustrialPage() {
       <Section id="industrial-uniforms" title="Industrial Uniforms" tone="tint">
         <ItemGrid items={INDUSTRIAL} icon={HardHat} />
       </Section>
+
+      <LatestProducts id="corporate-products" categories={categoriesInGroup('Corporate & Branded')} title="Latest Corporate & Industrial Uniforms" />
 
       <Section
         id="corporate-customization"

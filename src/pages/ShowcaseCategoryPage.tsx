@@ -6,7 +6,7 @@ import Header from '../components/Header';
 import Footer from '../components/Footer';
 import { CatalogItem } from '../types';
 import { subscribeToCatalogItems } from '../lib/catalogService';
-import { getCategoryPage } from '../data/categoryPages';
+import { categoryLabel as labelForCategory } from '../data/productCategories';
 import { AnimatedHeading, AnimatedSubtitle } from '../components/AnimatedText';
 
 export default function ShowcaseCategoryPage() {
@@ -14,7 +14,7 @@ export default function ShowcaseCategoryPage() {
   const navigate = useNavigate();
   const [items, setItems] = useState<CatalogItem[]>([]);
   const [isLoading, setIsLoading] = useState(true);
-  const categoryLabel = (category && getCategoryPage(category)?.label) ?? category;
+  const categoryLabel = category && labelForCategory(category);
 
   useEffect(() => {
     window.scrollTo({ top: 0 });

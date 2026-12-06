@@ -1,11 +1,35 @@
 rules_version = '2';
 
-// Paste this into Firebase Console > Firestore Database > Rules.
+// Paste this into Firebase Console > Firestore Database > Rules, then Publish.
 service cloud.firestore {
   match /databases/{database}/documents {
     match /catalogItems/{itemId} {
       allow read: if true;
       allow write: if request.auth != null;
+    }
+
+    // Leads from the website's WhatsApp assistant.
+    // Visitors may only create a well-formed enquiry; only a signed-in admin
+    // can list, read, update (status) or delete them.
+    match /enquiries/{enquiryId} {
+      allow create: if isValidEnquiry(request.resource.data);
+      allow read, update, delete: if request.auth != null;
+    }
+
+    function isValidEnquiry(d) {
+      return d.keys().hasOnly(['name', 'phone', 'countryCode', 'requirements', 'meetingDate',
+                               'meetingDateLabel', 'meetingSlot', 'page', 'source', 'status', 'createdAt'])
+        && d.name is string && d.name.size() >= 2 && d.name.size() <= 60
+        && d.phone is string && d.phone.matches('^[0-9]{10}$')
+        && d.countryCode == '+91'
+        && d.requirements is list && d.requirements.size() >= 1 && d.requirements.size() <= 15
+        && d.meetingDate is string && d.meetingDate.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && d.meetingDateLabel is string && d.meetingDateLabel.size() <= 40
+        && d.meetingSlot is string && d.meetingSlot.size() <= 40
+        && d.page is string && d.page.size() <= 200
+        && d.source == 'whatsapp-assistant'
+        && d.status == 'new'
+        && d.createdAt == request.time;
     }
   }
 }

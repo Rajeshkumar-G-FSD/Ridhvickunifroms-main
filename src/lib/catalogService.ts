@@ -12,7 +12,7 @@ import {
 } from 'firebase/firestore';
 import { db } from './firebase';
 import { CatalogItem, CatalogItemInput, Product } from '../types';
-import { getCategoryPage } from '../data/categoryPages';
+import { categoryLabel } from '../data/productCategories';
 
 const CATALOG_COLLECTION = 'catalogItems';
 
@@ -24,7 +24,7 @@ export function catalogItemToProduct(item: CatalogItem): Product {
     id: item.id,
     name: item.name,
     category: item.category as Product['category'],
-    categoryLabel: getCategoryPage(item.category)?.label ?? item.category,
+    categoryLabel: categoryLabel(item.category),
     priceEstimate: 'Contact for Quote',
     image: item.images[0] ?? '/images/ridhvick_logo.jpeg',
     description: item.description,

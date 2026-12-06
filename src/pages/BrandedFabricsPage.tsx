@@ -3,6 +3,8 @@ import { Layers, Tag, BookOpenCheck, Boxes, Shirt, Award } from 'lucide-react';
 import { PageShell, PageHero, Section, ItemGrid, FeatureCards, CtaBand, CtaButton, fadeUp, whatsappEnquiry } from '../components/page/PageKit';
 import { PageSection } from '../lib/useSectionRouting';
 import { slideIn } from '../lib/motion';
+import LatestProducts from '../components/LatestProducts';
+import { categoriesInGroup } from '../data/productCategories';
 
 const BASE_PATH = '/branded-uniform-fabrics';
 
@@ -89,6 +91,8 @@ export default function BrandedFabricsPage() {
       <Section id="fabric-range" title="Our Fabric Range" tone="tint">
         <ItemGrid items={RANGE} icon={Layers} />
       </Section>
+
+      <LatestProducts id="fabric-products" categories={categoriesInGroup('Fabrics')} title="Latest Fabrics" tone="tint" />
 
       <Section id="fabric-why" title="Why Source from Ridhvick Uniforms?" tone="white">
         <FeatureCards items={WHY} />

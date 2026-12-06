@@ -7,13 +7,13 @@ import { getFirestore } from 'firebase/firestore';
 // values are kept here as a fallback. This lets hosts like Vercel build the
 // site without any env setup; VITE_FIREBASE_* env vars still override it.
 const DEFAULT_FIREBASE_CONFIG = {
-  apiKey: 'AIzaSyCcWxYCwjiWMchsnTqAC-VQxZeJ-MBNWGk',
-  authDomain: 'ridhvickniforms.firebaseapp.com',
-  projectId: 'ridhvickniforms',
-  storageBucket: 'ridhvickniforms.firebasestorage.app',
-  messagingSenderId: '461001816312',
-  appId: '1:461001816312:web:413ac3a7c4d755541ce30d',
-  measurementId: 'G-MDE51QJYEJ',
+  apiKey: 'AIzaSyBqesXyzXewKPDbuviW8NlUCJl1cb4x5wE',
+  authDomain: 'rudhvickuniforms.firebaseapp.com',
+  projectId: 'rudhvickuniforms',
+  storageBucket: 'rudhvickuniforms.firebasestorage.app',
+  messagingSenderId: '204262909083',
+  appId: '1:204262909083:web:21aee515ed0c854d35d23e',
+  measurementId: 'G-GYGKX2FF5C',
 };
 
 const env = import.meta.env;

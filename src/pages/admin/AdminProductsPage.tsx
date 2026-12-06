@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Pencil, Plus, Trash2, X } from 'lucide-react';
 import { CatalogItem } from '../../types';
 import { deleteCatalogItem, subscribeToCatalogItems } from '../../lib/catalogService';
-import { CATEGORY_PAGES, getCategoryPage } from '../../data/categoryPages';
+import { PRODUCT_CATEGORIES as CATEGORY_PAGES, categoryLabel } from '../../data/productCategories';
 import { useAdminSearch } from '../../contexts/AdminUiContext';
 
 type SortOption = 'newest' | 'oldest' | 'name-asc';
@@ -50,7 +50,7 @@ export default function AdminProductsPage() {
     .filter((item) => !showMissingImageOnly || item.images.length === 0)
     .filter((item) =>
       !query ||
-      [item.name, item.title, getCategoryPage(item.category)?.label ?? item.category]
+      [item.name, item.title, categoryLabel(item.category)]
         .join(' ')
         .toLowerCase()
         .includes(query)
@@ -178,7 +178,7 @@ export default function AdminProductsPage() {
               </div>
               <div className="p-4 flex flex-col gap-1 flex-grow">
                 <span className="text-[10px] font-headline font-bold text-brand-blue-light uppercase tracking-widest">
-                  {getCategoryPage(item.category)?.label ?? item.category}
+                  {categoryLabel(item.category)}
                 </span>
                 <h3 className="text-sm font-headline font-bold text-brand-blue">{item.title}</h3>
                 <p className="text-xs text-brand-muted font-sans line-clamp-2 flex-grow">{item.description}</p>

@@ -28,6 +28,8 @@ import {
 import { AnimatedHeading, AnimatedSubtitle } from '../components/AnimatedText';
 import { PageSection } from '../lib/useSectionRouting';
 import { slideIn } from '../lib/motion';
+import LatestProducts from '../components/LatestProducts';
+import { categoriesInGroup } from '../data/productCategories';
 
 const BASE_PATH = '/branded-uniforms';
 
@@ -211,6 +213,8 @@ export default function BrandedUniformsPage() {
           />
         </motion.div>
       </section>
+
+      <LatestProducts id="branded-products" categories={categoriesInGroup('Corporate & Branded')} title="Latest Branded Uniforms" />
 
       <Section
         id="branded-range"

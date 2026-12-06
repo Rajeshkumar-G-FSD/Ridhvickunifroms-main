@@ -1,11 +1,37 @@
 import { FormEvent, KeyboardEvent, useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { ChevronRight, Link2, Loader2, Plus, Trash2 } from 'lucide-react';
+import { ChevronRight, ExternalLink, Link2, Loader2, Plus, Trash2 } from 'lucide-react';
 import { CatalogItemInput } from '../../types';
 import { createCatalogItem, getCatalogItem, updateCatalogItem } from '../../lib/catalogService';
-import { CATEGORY_PAGES } from '../../data/categoryPages';
+import { PRODUCT_CATEGORIES, PRODUCT_GROUPS, getProductCategory } from '../../data/productCategories';
 
 const looksLikeUrl = (value: string) => /^https?:\/\/.+/i.test(value.trim());
+
+/** Turns common share links into direct image links (Google Drive, Dropbox). */
+function toDirectImageUrl(raw: string) {
+  const url = raw.trim();
+  const drive = url.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]+)/);
+  if (drive) return `https://lh3.googleusercontent.com/d/${drive[1]}`;
+  if (/dropbox\.com\//.test(url)) return url.replace(/([?&])dl=0/, '$1raw=1');
+  return url;
+}
+
+/** Resolves true only if the link actually loads as an image. */
+function loadsAsImage(url: string) {
+  return new Promise<boolean>((resolve) => {
+    const img = new Image();
+    const timer = window.setTimeout(() => resolve(false), 12000);
+    img.onload = () => {
+      window.clearTimeout(timer);
+      resolve(img.naturalWidth > 0);
+    };
+    img.onerror = () => {
+      window.clearTimeout(timer);
+      resolve(false);
+    };
+    img.src = url;
+  });
+}
 
 export default function AdminProductFormPage() {
   const { id } = useParams<{ id?: string }>();
@@ -15,13 +41,14 @@ export default function AdminProductFormPage() {
   const [isLoadingItem, setIsLoadingItem] = useState(isEditMode);
   const [notFound, setNotFound] = useState(false);
 
-  const [category, setCategory] = useState(CATEGORY_PAGES[0].slug);
+  const [category, setCategory] = useState(PRODUCT_CATEGORIES[0].slug);
   const [name, setName] = useState('');
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [images, setImages] = useState<string[]>([]);
   const [imageUrlDraft, setImageUrlDraft] = useState('');
   const [imageUrlError, setImageUrlError] = useState('');
+  const [isCheckingImage, setIsCheckingImage] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState('');
 
@@ -47,20 +74,32 @@ export default function AdminProductFormPage() {
     };
   }, [id]);
 
-  const handleAddImageUrl = () => {
-    const url = imageUrlDraft.trim();
-    if (!url) return;
-    if (!looksLikeUrl(url)) {
-      setImageUrlError('Enter a valid http(s) image URL.');
+  const handleAddImageUrl = async () => {
+    const raw = imageUrlDraft.trim();
+    if (!raw || isCheckingImage) return;
+    if (!looksLikeUrl(raw)) {
+      setImageUrlError('Enter a valid link starting with https://');
       return;
     }
+    const url = toDirectImageUrl(raw);
     if (images.includes(url)) {
-      setImageUrlError('That image URL is already added.');
+      setImageUrlError('That image is already added.');
+      return;
+    }
+    setIsCheckingImage(true);
+    setImageUrlError('');
+    const ok = await loadsAsImage(url);
+    setIsCheckingImage(false);
+    if (!ok) {
+      setImageUrlError(
+        /(^|\/\/)(www\.)?ibb\.co\//.test(raw)
+          ? 'That is the imgbb page link, not the image. On imgbb, open your image and copy the “Direct link” (it starts with https://i.ibb.co/…).'
+          : 'This link doesn’t open an image. Paste a direct image link (it usually ends in .jpg, .png or .webp).'
+      );
       return;
     }
     setImages((prev) => [...prev, url]);
     setImageUrlDraft('');
-    setImageUrlError('');
   };
 
   const handleImageUrlKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
@@ -78,6 +117,10 @@ export default function AdminProductFormPage() {
     e.preventDefault();
     if (!name.trim() || !title.trim()) {
       setError('Name and title are required.');
+      return;
+    }
+    if (!images.length) {
+      setError('Add at least one image so customers can see this product.');
       return;
     }
     setError('');
@@ -207,7 +250,7 @@ export default function AdminProductFormPage() {
             <div className="bg-white rounded-xl border border-brand-border/20 p-5 sm:p-6 flex flex-col gap-3">
               <h2 className="text-sm font-headline font-black text-brand-blue">Product Media</h2>
               <p className="text-[11px] text-brand-muted font-sans">
-                Upload the image anywhere (e.g. imgbb.com) and paste the direct link.
+                Upload the image anywhere (e.g. imgbb.com) and paste the <strong>direct link</strong>. The first image is the cover shown to customers.
               </p>
 
               <div className="flex items-center gap-2">
@@ -228,19 +271,23 @@ export default function AdminProductFormPage() {
                 <button
                   type="button"
                   onClick={handleAddImageUrl}
-                  className="h-10 px-3 flex items-center gap-1 bg-brand-blue hover:bg-brand-blue-light text-white text-xs font-headline font-bold rounded-lg transition-colors shrink-0"
+                  disabled={isCheckingImage}
+                  className="h-10 px-3 flex items-center gap-1 bg-brand-blue hover:bg-brand-blue-light text-white text-xs font-headline font-bold rounded-lg transition-colors shrink-0 disabled:opacity-70"
                 >
-                  <Plus className="w-4 h-4" />
-                  Add
+                  {isCheckingImage ? <Loader2 className="w-4 h-4 animate-spin" /> : <Plus className="w-4 h-4" />}
+                  {isCheckingImage ? 'Checking' : 'Add'}
                 </button>
               </div>
               {imageUrlError && <p className="text-[11px] text-red-500 font-sans">{imageUrlError}</p>}
 
               {images.length > 0 && (
                 <div className="flex flex-wrap gap-2.5 mt-1">
-                  {images.map((url) => (
-                    <div key={url} className="relative w-16 h-16 rounded-lg overflow-hidden border border-brand-border/20 group bg-brand-light">
+                  {images.map((url, i) => (
+                    <div key={url} className="relative w-20 h-20 rounded-lg overflow-hidden border border-brand-border/20 group bg-brand-light">
                       <img src={url} alt="" className="w-full h-full object-contain bg-brand-light" />
+                      {i === 0 && (
+                        <span className="absolute bottom-0 inset-x-0 bg-brand-blue/85 text-white text-[9px] font-headline font-bold text-center py-0.5">COVER</span>
+                      )}
                       <button
                         type="button"
                         onClick={() => handleRemoveImage(url)}
@@ -262,15 +309,29 @@ export default function AdminProductFormPage() {
                 className="mt-1 w-full h-11 px-3 border border-brand-border/30 rounded-lg outline-none text-sm font-sans text-brand-blue focus:border-brand-blue transition-colors bg-white"
                 required
               >
-                {CATEGORY_PAGES.map((c) => (
-                  <option key={c.slug} value={c.slug}>
-                    {c.label}
-                  </option>
+                {PRODUCT_GROUPS.map((group) => (
+                  <optgroup key={group} label={group}>
+                    {PRODUCT_CATEGORIES.filter((c) => c.group === group).map((c) => (
+                      <option key={c.slug} value={c.slug}>
+                        {c.label}
+                      </option>
+                    ))}
+                  </optgroup>
                 ))}
+                {!getProductCategory(category) && <option value={category}>{category}</option>}
               </select>
-              <p className="text-[11px] text-brand-muted font-sans">
-                Also appears in the homepage's "Explore Sizing &amp; Fabrics" catalog under this category.
-              </p>
+              <div className="mt-1 text-[11px] text-brand-muted font-sans">
+                <p className="font-semibold text-brand-blue">Shows on the website:</p>
+                <ul className="mt-1 flex flex-col gap-1">
+                  {(getProductCategory(category)?.shows ?? []).map((s) => (
+                    <li key={s.to}>
+                      <a href={s.to} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 hover:text-brand-blue hover:underline">
+                        <ExternalLink className="w-3 h-3" /> {s.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </div>
         </div>

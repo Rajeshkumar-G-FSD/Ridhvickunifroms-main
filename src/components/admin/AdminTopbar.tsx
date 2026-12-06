@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { NavLink } from 'react-router-dom';
-import { Search, LayoutDashboard, Package, Settings } from 'lucide-react';
+import { Search, LayoutDashboard, Package, Settings, MessageSquare } from 'lucide-react';
 import { useAdminAuth } from '../../contexts/AdminAuthContext';
 import { useAdminUi } from '../../contexts/AdminUiContext';
 import { getDisplayNameFromEmail, getInitial, getTimeGreeting } from '../../lib/adminUi';
@@ -8,6 +8,7 @@ import { getDisplayNameFromEmail, getInitial, getTimeGreeting } from '../../lib/
 const MOBILE_NAV_ITEMS = [
   { to: '/admin', label: 'Dashboard', icon: LayoutDashboard, end: true },
   { to: '/admin/products', label: 'Products', icon: Package, end: false },
+  { to: '/admin/enquiries', label: 'Enquiries', icon: MessageSquare, end: false },
   { to: '/admin/settings', label: 'Settings', icon: Settings, end: false },
 ];
 

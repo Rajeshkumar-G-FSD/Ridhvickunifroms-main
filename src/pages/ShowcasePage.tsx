@@ -5,7 +5,7 @@ import Header from '../components/Header';
 import Footer from '../components/Footer';
 import { CatalogItem } from '../types';
 import { subscribeToCatalogItems } from '../lib/catalogService';
-import { getCategoryPage } from '../data/categoryPages';
+import { categoryLabel } from '../data/productCategories';
 import { AnimatedHeading, AnimatedSubtitle } from '../components/AnimatedText';
 
 export default function ShowcasePage() {
@@ -38,7 +38,7 @@ export default function ShowcasePage() {
         if (!existing.cover && item.images[0]) existing.cover = item.images[0];
       } else {
         map.set(item.category, {
-          label: getCategoryPage(item.category)?.label ?? item.category,
+          label: categoryLabel(item.category),
           cover: item.images[0],
           count: 1,
         });

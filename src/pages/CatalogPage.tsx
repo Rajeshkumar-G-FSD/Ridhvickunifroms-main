@@ -20,6 +20,7 @@ import { PageShell, PageHero, Section, CtaButton, SCROLL_MT, GreenBar, fadeUp, w
 import DigitalCatalog from '../components/DigitalCatalog';
 import CartDrawer from '../components/CartDrawer';
 import { CATEGORY_PAGES } from '../data/categoryPages';
+import { categoryLabel } from '../data/productCategories';
 import { subscribeToCatalogItems } from '../lib/catalogService';
 import { PageSection } from '../lib/useSectionRouting';
 import { CartItem, CatalogItem, Product } from '../types';
@@ -53,14 +54,14 @@ const COLLECTIONS: Collection[] = [
     title: 'Branded Uniform Fabrics',
     description: 'School uniform fabrics, suiting and shirting, checks, stripes, plain and dyed fabrics.',
     icon: Layers,
-    categories: [],
+    categories: ['branded-uniform-fabrics'],
   },
   {
     slug: 'corporate-industrial-uniforms',
     title: 'Corporate & Industrial Uniforms',
     description: 'Formal shirts, trousers, staff uniforms, workwear and jackets.',
     icon: Briefcase,
-    categories: [],
+    categories: ['branded-uniforms', 'corporate-uniforms', 'industrial-uniforms'],
   },
   {
     slug: 'sports-wear-t-shirts',
@@ -126,7 +127,7 @@ export default function CatalogPage() {
     () =>
       active.categories.flatMap((slug) => {
         const page = CATEGORY_PAGES.find((p) => p.slug === slug);
-        const label = page?.label ?? slug;
+        const label = page?.label ?? categoryLabel(slug);
         const admin = adminItems
           .filter((it) => it.category === slug)
           .flatMap((it) => it.images.map((src) => ({ src, category: slug, label: it.name || label })));
@@ -262,7 +263,7 @@ export default function CatalogPage() {
           {active.categories.length > 1 && (
             <div className="mt-6 flex flex-wrap gap-2">
               {['all', ...active.categories].map((slug) => {
-                const label = slug === 'all' ? 'All' : CATEGORY_PAGES.find((p) => p.slug === slug)?.label ?? slug;
+                const label = slug === 'all' ? 'All' : categoryLabel(slug);
                 return (
                   <button
                     key={slug}

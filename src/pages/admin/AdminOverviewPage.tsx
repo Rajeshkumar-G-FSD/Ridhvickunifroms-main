@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Package, Layers, Plus, ImageOff } from 'lucide-react';
 import { CatalogItem } from '../../types';
 import { subscribeToCatalogItems } from '../../lib/catalogService';
-import { CATEGORY_PAGES, getCategoryPage } from '../../data/categoryPages';
+import { PRODUCT_CATEGORIES as CATEGORY_PAGES, categoryLabel } from '../../data/productCategories';
 import { formatRelativeTime } from '../../lib/adminUi';
 
 export default function AdminOverviewPage() {
@@ -123,7 +123,7 @@ export default function AdminOverviewPage() {
                       {item.title || item.name}
                     </p>
                     <p className="text-[11px] text-brand-muted font-sans truncate">
-                      {getCategoryPage(item.category)?.label ?? item.category}
+                      {categoryLabel(item.category)}
                     </p>
                   </div>
                   <span className="text-[11px] text-brand-muted font-sans shrink-0">

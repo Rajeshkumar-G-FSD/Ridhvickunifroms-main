@@ -1,6 +1,7 @@
 import { Fragment } from 'react';
 import { MotionConfig } from 'motion/react';
 import SmoothScroll from './components/SmoothScroll';
+import WhatsAppAssistant from './components/WhatsAppAssistant';
 import { Routes, Route } from 'react-router-dom';
 import HomePage from './pages/HomePage';
 import CatalogCategoryPage from './pages/CatalogCategoryPage';
@@ -23,6 +24,7 @@ import AdminOverviewPage from './pages/admin/AdminOverviewPage';
 import AdminProductsPage from './pages/admin/AdminProductsPage';
 import AdminProductFormPage from './pages/admin/AdminProductFormPage';
 import AdminSettingsPage from './pages/admin/AdminSettingsPage';
+import AdminEnquiriesPage from './pages/admin/AdminEnquiriesPage';
 import ProtectedAdminRoute from './components/ProtectedAdminRoute';
 import { AdminAuthProvider } from './contexts/AdminAuthContext';
 
@@ -74,9 +76,12 @@ export default function App() {
           <Route path="products" element={<AdminProductsPage />} />
           <Route path="products/new" element={<AdminProductFormPage />} />
           <Route path="products/:id/edit" element={<AdminProductFormPage />} />
+          <Route path="enquiries" element={<AdminEnquiriesPage />} />
           <Route path="settings" element={<AdminSettingsPage />} />
         </Route>
       </Routes>
+      {/* WhatsApp-style enquiry assistant on every public page */}
+      <WhatsAppAssistant />
       </MotionConfig>
     </AdminAuthProvider>
   );

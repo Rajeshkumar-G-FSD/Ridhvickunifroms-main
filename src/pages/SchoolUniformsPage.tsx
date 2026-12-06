@@ -21,6 +21,8 @@ import { useSectionRouting, PageSection } from '../lib/useSectionRouting';
 import { WHATSAPP_LINK } from '../lib/contact';
 import { AnimatedHeading, AnimatedSubtitle } from '../components/AnimatedText';
 import { slideIn } from '../lib/motion';
+import LatestProducts from '../components/LatestProducts';
+import { categoriesInGroup } from '../data/productCategories';
 
 const BASE_PATH = '/school-uniforms';
 const SCROLL_MT = 'scroll-mt-16 sm:scroll-mt-[72px] xl:scroll-mt-[120px]';
@@ -224,6 +226,8 @@ export default function SchoolUniformsPage() {
             </div>
           </div>
         </section>
+
+        <LatestProducts id="school-products" categories={categoriesInGroup('School Uniforms')} title="Latest School Uniforms" />
 
         {/* Customized */}
         <section id="school-custom" className={`bg-white py-14 sm:py-20 ${SCROLL_MT}`}>

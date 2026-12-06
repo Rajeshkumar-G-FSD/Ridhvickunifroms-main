@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import Header from '../components/Header';
-import AiChatAssistant from '../components/AiChatAssistant';
 import CartDrawer from '../components/CartDrawer';
 import Footer from '../components/Footer';
 // Previous hero (curved collage) kept in components/home/HomeHero.tsx — swap back here if needed
@@ -15,6 +14,7 @@ import DigitalCatalogPreview from '../components/home/DigitalCatalogPreview';
 import ManufacturingProcess from '../components/home/ManufacturingProcess';
 import CtaBanner from '../components/home/CtaBanner';
 import { CartItem } from '../types';
+import { openAssistant } from '../lib/enquiryService';
 import { smoothScrollToElement, smoothScrollToTop } from '../lib/smoothScroll';
 import { HOME_SECTIONS, sectionForPath, sectionPath } from '../data/homeSections';
 
@@ -27,7 +27,6 @@ export default function HomePage() {
   const [activeSection, setActiveSection] = useState<string>('hero');
   const [cart, setCart] = useState<CartItem[]>([]);
   const [isCartOpen, setIsCartOpen] = useState<boolean>(false);
-  const [isAiAssistantOpen, setIsAiAssistantOpen] = useState<boolean>(false);
 
   const scrollToSection = (sectionId: string, behavior: ScrollBehavior = 'smooth') => {
     const el = document.getElementById(sectionId);
@@ -117,7 +116,7 @@ export default function HomePage() {
       <Header
         cart={cart}
         onOpenCart={() => setIsCartOpen(true)}
-        onOpenAiAssistant={() => setIsAiAssistantOpen(true)}
+        onOpenAiAssistant={openAssistant}
         activeSection={activeSection}
         onNavigate={handleNavigate}
       />
@@ -137,12 +136,6 @@ export default function HomePage() {
       </main>
 
       <Footer onNavigate={handleNavigate} />
-
-      <AiChatAssistant
-        isOpen={isAiAssistantOpen}
-        onClose={() => setIsAiAssistantOpen(false)}
-        onOpen={() => setIsAiAssistantOpen(true)}
-      />
 
       <CartDrawer
         isOpen={isCartOpen}

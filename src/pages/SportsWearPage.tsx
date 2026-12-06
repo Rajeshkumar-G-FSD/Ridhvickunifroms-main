@@ -4,6 +4,8 @@ import { Shirt, Printer, PenTool, Upload, ArrowRight } from 'lucide-react';
 import { PageShell, PageHero, Section, ItemGrid, CtaBand, CtaButton, Chips, fadeUp, whatsappEnquiry } from '../components/page/PageKit';
 import { PageSection } from '../lib/useSectionRouting';
 import { slideIn } from '../lib/motion';
+import LatestProducts from '../components/LatestProducts';
+import { categoriesInGroup } from '../data/productCategories';
 
 const BASE_PATH = '/sports-wear-t-shirts';
 
@@ -78,6 +80,8 @@ export default function SportsWearPage() {
           ))}
         </div>
       </Section>
+
+      <LatestProducts id="sports-products" categories={categoriesInGroup('Sports Wear & T-Shirts')} title="Latest Sports Wear & T-Shirts" />
 
       <Section id="sports-customization" title="Customization" tone="tint">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">

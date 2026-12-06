@@ -1,10 +1,11 @@
 import { NavLink, useNavigate } from 'react-router-dom';
-import { LayoutDashboard, Package, Settings, ExternalLink, LogOut } from 'lucide-react';
+import { LayoutDashboard, Package, Settings, ExternalLink, LogOut, MessageSquare } from 'lucide-react';
 import { logoutAdmin } from '../../lib/adminAuth';
 
 const NAV_ITEMS = [
   { to: '/admin', label: 'Dashboard', icon: LayoutDashboard, end: true },
   { to: '/admin/products', label: 'Products', icon: Package, end: false },
+  { to: '/admin/enquiries', label: 'Enquiries', icon: MessageSquare, end: false },
   { to: '/admin/settings', label: 'Settings', icon: Settings, end: false },
 ];
 

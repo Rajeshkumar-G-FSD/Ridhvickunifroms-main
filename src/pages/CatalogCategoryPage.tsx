@@ -4,18 +4,18 @@ import { sectionPath } from '../data/homeSections';
 import { ChevronRight, MessageCircle } from 'lucide-react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
-import AiChatAssistant from '../components/AiChatAssistant';
+import { openAssistant } from '../lib/enquiryService';
 import CartDrawer from '../components/CartDrawer';
 import { AngledSlider } from '../components/lightswind/angled-slider';
 import { getCategoryPage } from '../data/categoryPages';
 import { CatalogItem } from '../types';
 import { subscribeToCatalogItems } from '../lib/catalogService';
 import { AnimatedHeading, AnimatedSubtitle } from '../components/AnimatedText';
+import LatestProducts from '../components/LatestProducts';
 
 export default function CatalogCategoryPage() {
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
-  const [isAiAssistantOpen, setIsAiAssistantOpen] = useState(false);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [adminItems, setAdminItems] = useState<CatalogItem[]>([]);
 
@@ -46,7 +46,7 @@ export default function CatalogCategoryPage() {
         <Header
           cart={[]}
           onOpenCart={() => setIsCartOpen(true)}
-          onOpenAiAssistant={() => setIsAiAssistantOpen(true)}
+          onOpenAiAssistant={openAssistant}
           activeSection=""
           onNavigate={goToHomeSection}
         />
@@ -78,7 +78,7 @@ export default function CatalogCategoryPage() {
       <Header
         cart={[]}
         onOpenCart={() => setIsCartOpen(true)}
-        onOpenAiAssistant={() => setIsAiAssistantOpen(true)}
+        onOpenAiAssistant={openAssistant}
         activeSection=""
         onNavigate={goToHomeSection}
       />
@@ -121,6 +121,8 @@ export default function CatalogCategoryPage() {
           <AngledSlider items={sliderItems} speed={32} cardWidth="280px" containerHeight="520px" />
         </section>
 
+        {slug && <LatestProducts categories={[slug]} title={`Latest ${config.label}`} tone="tint" />}
+
         {/* CTA */}
         <section className="bg-white py-10 sm:py-14 border-t border-brand-border/10">
           <div className="max-w-3xl mx-auto px-4 md:px-8 text-center flex flex-col items-center gap-4">
@@ -138,11 +140,11 @@ export default function CatalogCategoryPage() {
                 Request a Quote
               </button>
               <button
-                onClick={() => setIsAiAssistantOpen(true)}
+                onClick={openAssistant}
                 className="h-11 px-6 flex items-center gap-2 border border-brand-border/30 hover:bg-brand-light text-brand-blue font-headline font-bold rounded-lg transition-colors cursor-pointer text-xs"
               >
                 <MessageCircle className="w-4 h-4" />
-                Ask the AI Assistant
+                Chat with us on WhatsApp
               </button>
             </div>
           </div>
@@ -150,12 +152,6 @@ export default function CatalogCategoryPage() {
       </main>
 
       <Footer onNavigate={goToHomeSection} />
-
-      <AiChatAssistant
-        isOpen={isAiAssistantOpen}
-        onClose={() => setIsAiAssistantOpen(false)}
-        onOpen={() => setIsAiAssistantOpen(true)}
-      />
 
       <CartDrawer
         isOpen={isCartOpen}
